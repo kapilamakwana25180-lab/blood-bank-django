@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% block title %}My requests{% endblock %}
+{% block content %}
+<h1>My requests</h1>
+{% if requests %}
+<div class="table-wrap"><table>
+  <tr><th>Patient</th><th>Group</th><th>Units</th><th>Hospital</th><th>Status</th><th>Sent</th></tr>
+  {% for r in requests %}
+  <tr><td>{{ r.patient_name }}</td><td>{{ r.blood_group }}</td><td>{{ r.units }}</td><td>{{ r.hospital }}, {{ r.city }}</td>
+      <td><span class="tag {{ r.status }}">{{ r.status }}</span></td><td>{{ r.created|date:"d M Y" }}</td></tr>
+  {% endfor %}
+</table></div>
+{% else %}
+<div class="empty">You have not requested blood yet. <a href="{% url 'request_blood' %}">Request blood</a></div>
+{% endif %}
+{% endblock %}

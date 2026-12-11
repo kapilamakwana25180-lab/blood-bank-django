@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Blood Bank{% endblock %}</title>
+<style>
+:root{--red:#9e1b32;--red-dark:#741326;--ink:#231f20;--muted:#6b6264;--line:#e4dcdc;--bg:#faf8f8}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--bg)}
+h1,h2,nav,button,label,th,.btn{font-family:"Trebuchet MS",Verdana,sans-serif}
+a{color:var(--red)}
+header{background:#fff;border-bottom:3px solid var(--red)}
+.bar{max-width:960px;margin:auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.brand{font:700 1.3rem "Trebuchet MS",sans-serif;color:var(--red);text-decoration:none;margin-right:auto}
+nav a{margin-left:16px;text-decoration:none;color:var(--ink)}
+nav a:hover,nav a:focus{color:var(--red);text-decoration:underline}
+main{max-width:960px;margin:auto;padding:28px 20px 60px}
+h1{font-size:2rem;margin:0 0 6px}
+.lead{color:var(--muted);max-width:60ch}
+.btn,button{display:inline-block;background:var(--red);color:#fff;border:0;padding:10px 18px;border-radius:4px;font-size:1rem;cursor:pointer;text-decoration:none}
+.btn:hover,button:hover{background:var(--red-dark)}
+.btn.alt{background:#fff;color:var(--red);border:1px solid var(--red)}
+.stock{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:22px 0}
+.stock div{background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);padding:10px 12px}
+.stock b{display:block;font:700 1.5rem "Trebuchet MS",sans-serif}
+.stock span{color:var(--muted);font-size:.9rem}
+.stock .low{border-left-color:#d98a00}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:16px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f3eded;font-size:.9rem}
+.table-wrap{overflow-x:auto}
+form p{margin:0 0 14px}
+label{display:block;font-weight:700;margin-bottom:4px}
+input,select{width:100%;max-width:420px;padding:9px;border:1px solid #c9bfc0;border-radius:4px;font:inherit;background:#fff}
+input[type=checkbox]{width:auto}
+.errorlist{color:#b00020;margin:4px 0;padding-left:18px}
+.helptext{display:block;color:var(--muted);font-size:.85rem}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0}
+.filters input,.filters select{width:auto}
+.msg{padding:10px 14px;margin-bottom:16px;background:#eaf5ec;border-left:4px solid #2f7d3b}
+.tag{padding:2px 8px;border-radius:10px;font-size:.85rem;background:#eee}
+.tag.Approved{background:#d9f0dd}.tag.Rejected{background:#f6d6d6}.tag.Pending{background:#fbeccb}
+.empty{padding:24px;background:#fff;border:1px dashed var(--line);margin-top:16px}
+:focus-visible{outline:3px solid #f2a3b1;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="{% url 'home' %}">Blood Bank</a>
+  <nav>
+    <a href="{% url 'donors' %}">Find donors</a>
+    <a href="{% url 'donor_register' %}">Become a donor</a>
+    <a href="{% url 'request_blood' %}">Request blood</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'my_requests' %}">My requests</a>
+      {% if user.is_staff %}<a href="/admin/">Admin</a>{% endif %}
+      <form method="post" action="{% url 'logout' %}" style="display:inline">{% csrf_token %}
+        <button class="btn alt" style="padding:4px 12px">Log out ({{ user.username }})</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Log in</a>
+      <a href="{% url 'signup' %}">Sign up</a>
+    {% endif %}
+  </nav>
+</div></header>
+<main>
+  {% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

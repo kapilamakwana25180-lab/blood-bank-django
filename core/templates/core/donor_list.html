@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% block title %}Find donors{% endblock %}
+{% block content %}
+<h1>Find donors</h1>
+<form class="filters" method="get">
+  <div><label for="group">Blood group</label>
+    <select name="group" id="group"><option value="">Any</option>
+      {% for value, label in groups %}<option value="{{ value }}" {% if value == group %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></div>
+  <div><label for="city">City</label><input name="city" id="city" value="{{ city }}"></div>
+  <button>Search</button>
+</form>
+{% if donors %}
+<div class="table-wrap"><table>
+  <tr><th>Name</th><th>Group</th><th>City</th><th>Phone</th><th>Last donated</th></tr>
+  {% for d in donors %}
+  <tr><td>{{ d.full_name }}</td><td><b>{{ d.blood_group }}</b></td><td>{{ d.city }}</td><td>{{ d.phone }}</td><td>{{ d.last_donated|default:"Never" }}</td></tr>
+  {% endfor %}
+</table></div>
+{% else %}
+<div class="empty">No donors match this search. Try another city or blood group.</div>
+{% endif %}
+{% endblock %}

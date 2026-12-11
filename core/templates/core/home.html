@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h1>Blood available right now</h1>
+<p class="lead">{{ donor_count }} registered donor{{ donor_count|pluralize }} are ready to help. Check stock by blood group, then request units or find a donor near you.</p>
+<div class="stock">
+  {% for s in stock %}
+  <div class="{% if s.units < 5 %}low{% endif %}"><b>{{ s.blood_group }}</b><span>{{ s.units }} unit{{ s.units|pluralize }}</span></div>
+  {% endfor %}
+</div>
+<a class="btn" href="{% url 'request_blood' %}">Request blood</a>
+<a class="btn alt" href="{% url 'donor_register' %}">Become a donor</a>
+{% endblock %}
